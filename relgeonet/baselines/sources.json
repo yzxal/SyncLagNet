@@ -1,0 +1,56 @@
+{
+  "darnnet": {
+    "repository": "Ultramua/DARN",
+    "revision": "976df48afe66c946c60bead72159bf115efa9415",
+    "files": {
+      "network": {
+        "path": "Module.py",
+        "sha256": "3257e44a09c9040b73f4dedd3ca76ddc4faf6febb9ddae5a968067cb44f12f1e"
+      }
+    }
+  },
+  "drfnet": {
+    "repository": "Ultramua/DRFNet",
+    "revision": "07b46811db89180396a76f0a72293c8e2f0b7839",
+    "files": {
+      "network": {
+        "path": "Module.py",
+        "sha256": "e4ea32d596bde841993967787bf7a4a0ea202d21d7409400269db0f7cf2b91e5"
+      },
+      "extractor": {
+        "path": "feature_extractor.py",
+        "sha256": "b607b032231adf91867ef64f8aad732980bc9db408e4180d79856e884d702130"
+      }
+    }
+  },
+  "ctnet": {
+    "repository": "snailpt/CTNet",
+    "revision": "fb83814abc55bafaea6e71cc18475bf331c8d28b",
+    "files": {
+      "network": {
+        "path": "CTNet_2a_82.91.ipynb",
+        "sha256": "42ca58ef0e851bf08869f30f3a32adafa8f5e18d63f4ec66ffd5a574e7ea4ed5"
+      }
+    }
+  },
+  "deformer": {
+    "repository": "yi-ding-cs/EEG-Deformer",
+    "revision": "47df1c4d8ce375ae21117f84e81e969041d907f6",
+    "files": {
+      "network": {
+        "path": "models/EEGDeformer.py",
+        "sha256": "98e7a2d20aff4a0f92675879d0dc7c0f046b91a31ee3f243e5baa85f9c20ea26"
+      }
+    }
+  },
+  "msvtnet": {
+    "repository": "SheepTAO/MSVTNet",
+    "revision": "c3fa7fd7e0acc13ebf85352fe583dd4e14f85d34",
+    "files": {
+      "network": {
+        "path": "MSVTNet.py",
+        "sha256": "115a7f4ad1bb1bb7862198c13a1aee86463bc9bdd1ad9bb069881fddda8d549e"
+      }
+    }
+  }
+}

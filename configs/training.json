@@ -1,0 +1,9 @@
+{
+  "seeds": [42, 7, 2026, 1024, 987],
+  "batch_size": 32,
+  "evaluation_batch_size": 64,
+  "epochs": 200,
+  "patience": 10,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0
+}

@@ -1,0 +1,80 @@
+{
+  "m3cv": {
+    "sampling_rate": 250,
+    "channels": 64,
+    "classes": 20,
+    "sessions": {
+      "s1": {
+        "segments": 12227,
+        "identity_sha256": "7804bb3e3ad9c4d47a7a4fa36d92e5b81dc4bad48b671c2d228140c4972e4cf4",
+        "task_sha256": "b80051b57445a8b5ec77e73a620ad2925211e3709efefdfb8263633ed8b423a7"
+      },
+      "s2": {
+        "segments": 6070,
+        "identity_sha256": "735d8a9ff89146b5f0dbde9325ae5447ba39e4938a3eaa7974efca7b398a7fbb",
+        "task_sha256": "f98dc2e4b22042af41a162f8edd68b67821442eed5b3c1459baa02c30a76513d"
+      }
+    }
+  },
+  "acams": {
+    "sampling_rate": 128,
+    "channels": 14,
+    "classes": 21,
+    "sessions": {
+      "s1": {
+        "segments": 4095,
+        "identity_sha256": "a8f0394067614bd22f1c89a6cb667d50fd7c8aa517dd9aa82d2c3764ca8f60af",
+        "task_sha256": "acd9ca771a8140dfd57c7c4498e858f6989a5b1f038f84dd6bbeec1a823d2844"
+      },
+      "s2": {
+        "segments": 4095,
+        "identity_sha256": "a8f0394067614bd22f1c89a6cb667d50fd7c8aa517dd9aa82d2c3764ca8f60af",
+        "task_sha256": "acd9ca771a8140dfd57c7c4498e858f6989a5b1f038f84dd6bbeec1a823d2844"
+      }
+    }
+  },
+  "cog": {
+    "sampling_rate": 250,
+    "channels": 62,
+    "classes": 26,
+    "sessions": {
+      "s1": {
+        "segments": 8379,
+        "identity_sha256": "4a14316eca1c535d63386a9a2b078e404a3af2fc35738710212ccbf4fd2e653c",
+        "task_sha256": "2ac8b8c4d48542f9cbaf23e9effc3cd264ea67fed1367b231016b17cac63cb0b"
+      },
+      "s2": {
+        "segments": 7929,
+        "identity_sha256": "66b37ae1ecfdbd0b18469a9066caa589b270cb25bdc7aa1592b53257d4e57011",
+        "task_sha256": "6be22f7d4a45fb4d9fb1e255369ba8ae6cea1f6df5bf7896fe0dabe16985ea68"
+      },
+      "s3": {
+        "segments": 7809,
+        "identity_sha256": "b8c8de721527153e5ab28162a9eba4bd3c0719b090b86ff7593e4520bc4b2c5f",
+        "task_sha256": "78d7e2da8b030680e6b91a8cdac7da760c2fd1a5278645b8aece5d4e245e7d25"
+      }
+    }
+  },
+  "cmx7": {
+    "sampling_rate": 250,
+    "channels": 32,
+    "classes": 28,
+    "sessions": {
+      "s1": {
+        "segments": 9535,
+        "identity_sha256": "b05f77bea10f26a5221c8f3f36267f37339fd8d17223eec917dd26648e91b311",
+        "task_sha256": "25574bba28c53900d439c81bbe78cf6e992cf77a8838a79792c8c102f85ab6ca"
+      },
+      "s2": {
+        "segments": 8662,
+        "identity_sha256": "a86bfe197926c4d6b9a0032f3a27cec84418f42d61462934fa8500df7155428a",
+        "task_sha256": "77ed1a32154c8ff333401aa5823ed6f46c40d28660ca7dfcdb13ce3a18325237"
+      },
+      "s3": {
+        "segments": 8626,
+        "identity_sha256": "c345c551d2f5b81e2f2d423e623bc220c3f33591f91add804b4bdc09d3bf2e8b",
+        "task_sha256": "441dcaec8b105623f6a3bf0e00428146e553983ba771b7fa1f1fb3154f6c1ca9"
+      }
+    }
+  }
+}

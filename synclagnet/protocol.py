@@ -18,7 +18,7 @@ SETTINGS = json.loads((CONFIGS / "training.json").read_text(encoding="utf-8"))
 
 def model_spec(name):
     if name in VARIANTS:
-        return "relgeonet", "multiband"
+        return "synclagnet", "multiband"
     from .baselines import BASELINES, input_view
     if name not in BASELINES:
         raise ValueError(f"Unknown model {name!r}. Choices: {', '.join([*VARIANTS, *BASELINES])}")

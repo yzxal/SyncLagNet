@@ -3,10 +3,10 @@
 Run the preparation command from the repository root. Each output directory holds one input representation for one database. Choose a new directory on a drive with enough space. For M3CV, the two four-band signal arrays together occupy about 17.5 GiB. Processing streams the recordings to disk.
 
 ```bash
-python -m relgeonet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation multiband --out prepared/m3cv/multiband
+python -m synclagnet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation multiband --out prepared/m3cv/multiband
 ```
 
-Use `multiband` for RelGeoNet and its ablations. For the baselines, prepare the representation selected by the model configuration. The other representation names are `single` and `ifnet2band`.
+Use `multiband` for SyncLagNet and its ablations. For the baselines, prepare the representation selected by the model configuration. The other representation names are `single` and `ifnet2band`.
 
 | Dataset ID | Original directory under `--raw-root` | Paper cohort | S1 / S2 / S3 windows |
 | --- | --- | --- | --- |

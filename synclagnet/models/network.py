@@ -1,4 +1,4 @@
-"""RelGeoNet and the seven ablation settings reported in Table VI."""
+"""SyncLagNet and the seven ablation settings reported in Table VI."""
 
 import copy
 
@@ -61,7 +61,7 @@ class BranchIdentityHeads(nn.Module):
         return 0.5 * (F.cross_entropy(self.r(geometry), labels) + F.cross_entropy(self.g(graph), labels))
 
 
-class RelGeoNet(nn.Module):
+class SyncLagNet(nn.Module):
     """Process standardized (batch, 4 bands, electrodes, time) EEG segments."""
 
     def __init__(self, variant, n_channels, n_times, n_classes, sampling_rate):
@@ -142,4 +142,4 @@ class RelGeoNet(nn.Module):
 
 def build_model(variant, n_channels, n_times, n_classes, sampling_rate):
     """Build the paper model or a named Table VI alternative on the CPU."""
-    return RelGeoNet(variant, n_channels, n_times, n_classes, sampling_rate)
+    return SyncLagNet(variant, n_channels, n_times, n_classes, sampling_rate)

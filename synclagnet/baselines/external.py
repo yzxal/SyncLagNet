@@ -1,6 +1,6 @@
 """Pinned upstream model sources used by five of the comparison methods.
 
-Fetch only the selected model sources with `python -m relgeonet.baselines.prepare`.
+Fetch only the selected model sources with `python -m synclagnet.baselines.prepare`.
 Training resolves files from the local cache and checks the recorded hashes.
 """
 
@@ -22,9 +22,9 @@ def manifest():
 
 
 def cache_path(name, revision, role):
-    default = Path.home() / ".cache" / "relgeonet" / "sources"
+    default = Path.home() / ".cache" / "synclagnet" / "sources"
     return (
-        Path(os.environ.get("RELGEONET_SOURCE_CACHE", default)) / name / revision / role
+        Path(os.environ.get("SYNCLAGNET_SOURCE_CACHE", default)) / name / revision / role
     )
 
 
@@ -66,12 +66,12 @@ def backbone(name, role):
     path = cache_path(name, model_spec["revision"], role)
     if not path.is_file():
         raise FileNotFoundError(
-            f"Install the {name} source with: python -m relgeonet.baselines.prepare {name}"
+            f"Install the {name} source with: python -m synclagnet.baselines.prepare {name}"
         )
     raw = path.read_bytes()
     validate(raw, file_spec)
     source = raw.decode("utf-8-sig")
-    module = ModuleType(f"relgeonet_upstream_{name}_{role}")
+    module = ModuleType(f"synclagnet_upstream_{name}_{role}")
     module.__file__ = str(path)
     if name == "ctnet":
         source = ctnet_classes(source)

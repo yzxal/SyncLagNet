@@ -1,6 +1,6 @@
-# RelGeoNet
+# SyncLagNet
 
-Offline experiments for **Cross-Session EEG Biometrics with Antisymmetric Time-Lag and Riemannian Representations**. This repository contains the RelGeoNet encoder, the 15 comparison methods in Table II and all seven ablations and module replacements in Table VI. Each experiment trains on session 1 (S1), enrolls one prototype per identity and evaluates identification and verification in a later session.
+Offline experiments for **Cross-Session EEG Biometrics with Antisymmetric Time-Lag and Riemannian Representations**. This repository contains the SyncLagNet encoder, the 15 comparison methods in Table II and all seven ablations and module replacements in Table VI. Each experiment trains on session 1 (S1), enrolls one prototype per identity and evaluates identification and verification in a later session.
 
 ## Reproduce M3CV
 
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 For a CPU environment, install directly from `requirements.txt` and add `--device cpu` to the training and evaluation commands. Download the M3CV competition recordings separately. Point `--raw-root` to the directory containing `Enrollment_Info.csv`, `Calibration_Info.csv`, `Enrollment/` and `Calibration/`. The preparation command creates a new directory on your machine. M3CV's four-band arrays alone occupy about 17.5 GiB.
 
 ```bash
-python -m relgeonet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation multiband --out prepared/m3cv/multiband
+python -m synclagnet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation multiband --out prepared/m3cv/multiband
 python train.py --dataset m3cv --model full --data-dir prepared/m3cv/multiband --seeds 42
 python evaluate.py --data-dir prepared/m3cv/multiband --checkpoint runs/m3cv/full/seed-42/best.pt
 ```
@@ -26,8 +26,8 @@ The evaluator prints JSON with one result per query session. These reference val
 
 | M3CV S2 | Rank-1 (%) | EER (%) | FRR at FAR = 1% (%) |
 |---|---:|---:|---:|
-| RelGeoNet, seed 42 | 76.66 | 8.91 | 34.17 |
-| RelGeoNet, five-seed mean (Table II) | 77.94 | 9.68 | 34.34 |
+| SyncLagNet, seed 42 | 76.66 | 8.91 | 34.17 |
+| SyncLagNet, five-seed mean (Table II) | 77.94 | 9.68 | 34.34 |
 
 To reproduce the five-seed mean after the example, train the four remaining seeds, then supply all five checkpoints to the evaluator. Each run has its own directory. To repeat an existing run, select a new output root with `--out`.
 
@@ -45,14 +45,14 @@ python evaluate.py --data-dir prepared/m3cv/multiband --checkpoint runs/m3cv/ful
 | `cog` | 26 | 62 / 250 | 8,379 | 7,929 | 7,809 | [COG-BCI](https://zenodo.org/records/7413650) |
 | `cmx7` | 28 | 32 / 250 | 9,535 | 8,662 | 8,626 | [CMx7-MM](https://openneuro.org/datasets/ds007554/versions/1.0.0) |
 
-M3CV selects `sub001`–`sub020` from Enrollment and Calibration. COG-BCI excludes participants 25, 27 and 28. CMx7-MM excludes participants 8 and 14, who lacked S1 in the study copy. The repository includes the subject and channel orders, recording-selection metadata and S1 train/validation **row indices** for the five seeds. All EEG arrays are generated locally. See the [data preparation guide](relgeonet/data/README.md) for the expected raw file layouts and preprocessing steps.
+M3CV selects `sub001`–`sub020` from Enrollment and Calibration. COG-BCI excludes participants 25, 27 and 28. CMx7-MM excludes participants 8 and 14, who lacked S1 in the study copy. The repository includes the subject and channel orders, recording-selection metadata and S1 train/validation **row indices** for the five seeds. All EEG arrays are generated locally. See the [data preparation guide](synclagnet/data/README.md) for the expected raw file layouts and preprocessing steps.
 
 ## Baselines
 
 Use the same training and evaluation commands with the model ID below. Prepare each input representation once per dataset. For example, to run EEGNet on M3CV:
 
 ```bash
-python -m relgeonet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation single --out prepared/m3cv/single
+python -m synclagnet.data.prepare --dataset m3cv --raw-root /path/to/M3CV --representation single --out prepared/m3cv/single
 python train.py --dataset m3cv --model eegnet --data-dir prepared/m3cv/single --seeds 42
 python evaluate.py --data-dir prepared/m3cv/single --checkpoint runs/m3cv/eegnet/seed-42/best.pt
 ```
@@ -60,16 +60,16 @@ python evaluate.py --data-dir prepared/m3cv/single --checkpoint runs/m3cv/eegnet
 | Preprocessing flag | Model IDs |
 |---|---|
 | `single` (4–45 Hz) | `eegnet`, `deepconvnet`, `shallowconvnet`, `darnnet`, `drfnet`, `mcgpnet`, `conformer`, `deformer`, `msvtnet`, `ctnet`, `tcformer` |
-| `multiband` (4–8, 8–13, 13–30, 30–45 Hz) | `fbcnet`, `fbmsnet`, `spdcnn`, RelGeoNet and every ablation |
+| `multiband` (4–8, 8–13, 13–30, 30–45 Hz) | `fbcnet`, `fbmsnet`, `spdcnn`, SyncLagNet and every ablation |
 | `ifnet2band` (4–16 and 16–40 Hz) | `ifnet` |
 
 Before running DARN, DRFNet, EEG-Deformer, MSVTNet or CTNet, fetch their pinned upstream model sources. This step downloads source files and verifies each SHA-256 digest. It can be run once while connected to the internet. Training then uses the local cache.
 
 ```bash
-python -m relgeonet.baselines.prepare all
+python -m synclagnet.baselines.prepare all
 ```
 
-For a single method, replace `all` with its model ID. The [baseline guide](relgeonet/baselines/SOURCES.md) describes the upstream sources, licenses and method-specific training procedures.
+For a single method, replace `all` with its model ID. The [baseline guide](synclagnet/baselines/SOURCES.md) describes the upstream sources, licenses and method-specific training procedures.
 
 ## Ablations
 
@@ -77,7 +77,7 @@ Each row uses the same S1 split, preprocessing, optimizer, checkpoint selection 
 
 | Table VI | Model ID | Change from the full model |
 |---|---|---|
-| RelGeoNet (Full) | `full` | BRC + LNC, electrode graph and auxiliary branch supervision; 208-dimensional embedding |
+| SyncLagNet (Full) | `full` | BRC + LNC, electrode graph and auxiliary branch supervision; 208-dimensional embedding |
 | w/o BRC | `no_brc` | Remove the static band-relative covariance descriptor; keep the lag feature |
 | w/o LNC | `no_lnc` | Remove the lag residual |
 | w/o EFGA | `no_efga` | Use the 144-dimensional covariance branch with the main classifier |

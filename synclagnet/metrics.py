@@ -17,7 +17,7 @@ def _features(model, family, samples, device, batch_size):
     for start in range(0, len(samples), batch_size):
         batch = np.require(samples[start:start + batch_size], dtype=np.float32, requirements=["C", "W"])
         output = model(torch.from_numpy(batch).to(device, non_blocking=True))
-        embedding = output[1] if family == "relgeonet" else output["features"]
+        embedding = output[1] if family == "synclagnet" else output["features"]
         features.append(embedding.detach().cpu().numpy())
     matrix = np.concatenate(features, axis=0)
     if matrix.ndim != 2 or not np.isfinite(matrix).all():

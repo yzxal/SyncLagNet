@@ -29,16 +29,16 @@ For the other five, run this from the project root to download the original
 model definitions into your local user cache.
 
 ```sh
-python -m relgeonet.baselines.prepare all
+python -m synclagnet.baselines.prepare all
 ```
 
 Use a single ID or several space-separated IDs to fetch only what you need.
 The supported choices are `darnnet`, `drfnet`, `deformer`, `msvtnet` and
 `ctnet`. The command verifies each source against [sources.json](sources.json).
-Set `RELGEONET_SOURCE_CACHE` to change the cache location. For an offline
+Set `SYNCLAGNET_SOURCE_CACHE` to change the cache location. For an offline
 installation, provide local checkouts or exported files under
 `<source-root>/<model ID>/<original path>` and use
-`python -m relgeonet.baselines.prepare all --source-root <source-root>`.
+`python -m synclagnet.baselines.prepare all --source-root <source-root>`.
 Temporal log-power guards and CTNet's device/input adapters are applied in
 memory to the verified sources.
 

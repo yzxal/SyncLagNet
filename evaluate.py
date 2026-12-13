@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from relgeonet.metrics import evaluate_scores
-from relgeonet.protocol import DATASETS, SETTINGS, load_session, make_model, model_spec, select_device
+from synclagnet.metrics import evaluate_scores
+from synclagnet.protocol import DATASETS, SETTINGS, load_session, make_model, model_spec, select_device
 
 
 def main():

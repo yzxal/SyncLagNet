@@ -14,7 +14,7 @@ import torch
 from torch.nn.functional import cross_entropy
 from torch.utils.data import DataLoader, Subset, TensorDataset
 
-from relgeonet.protocol import DATASETS, SETTINGS, load_session, make_model, model_spec, select_device, split_indices
+from synclagnet.protocol import DATASETS, SETTINGS, load_session, make_model, model_spec, select_device, split_indices
 
 
 def run_epoch(model, loader, device, *, recipe=None, optimizer=None):
@@ -64,7 +64,7 @@ def train(dataset, name, seed, directory, output_dir, device, epochs):
     model = make_model(name, dataset).to(device)
     recipe = None
     if family == "baseline":
-        from relgeonet.baselines import make_training_recipe
+        from synclagnet.baselines import make_training_recipe
         recipe = make_training_recipe(name, model, x, y, tr)
     windows = TensorDataset(torch.from_numpy(x), torch.from_numpy(y))
     options = dict(batch_size=SETTINGS["batch_size"], pin_memory=device.type == "cuda")
